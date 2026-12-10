@@ -1,6 +1,6 @@
 // Servidor local só para testar. Uso:  node dev-server.js
 // Abre http://localhost:3000  (bio), /linksalunas e /admin. Não precisa de Vercel nem de banco.
-// Senha do painel: a variável ADMIN_PASSWORD, ou "teste123" se não definir.
+// Senha do painel: a variável ADMIN_PASSWORD, ou "milenaadmin" se não definir.
 // Os links salvos ficam no arquivo .dados-local.json (só no seu computador).
 const http = require("http");
 const fs = require("fs");
@@ -24,7 +24,7 @@ const banco = http.createServer((q, r) => {
 banco.listen(0, "127.0.0.1", () => {
   process.env.KV_REST_API_URL = "http://127.0.0.1:" + banco.address().port;
   process.env.KV_REST_API_TOKEN = "local";
-  process.env.ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "teste123";
+  process.env.ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "milenaadmin";
   const api = require("./api/links.js");
 
   const tipos = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".jpeg": "image/jpeg", ".webp": "image/webp" };

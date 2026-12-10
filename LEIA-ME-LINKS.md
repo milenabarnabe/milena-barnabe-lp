@@ -11,7 +11,7 @@ Página única com todos os links do curso, mais um painel para editar sem mexer
 1. Faça o deploy deste projeto na Vercel como de costume (a pasta `api/` vira a função que salva os links).
 2. No projeto da Vercel: **Storage → Create → Upstash (Redis)** (plano gratuito) e conecte ao projeto.
    Isso cria sozinho as variáveis `KV_REST_API_URL` e `KV_REST_API_TOKEN`.
-3. Em **Settings → Environment Variables**, crie `ADMIN_PASSWORD` com a senha que a cliente vai usar no painel.
+3. A senha do painel já vem definida no código: `milenaadmin` (arquivo `api/links.js`). Para trocar, edite essa linha ou crie a variável `ADMIN_PASSWORD` na Vercel, que tem prioridade.
 4. Faça um novo deploy (Deployments → Redeploy).
 5. Abra `seu-site/admin`, entre com a senha e edite.
 

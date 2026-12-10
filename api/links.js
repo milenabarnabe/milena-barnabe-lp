@@ -1,9 +1,11 @@
 // Guarda e entrega os links. Os dados ficam no Upstash Redis (integração gratuita da Vercel).
-// Variáveis de ambiente: ADMIN_PASSWORD + (KV_REST_API_URL e KV_REST_API_TOKEN) ou (UPSTASH_REDIS_REST_URL e UPSTASH_REDIS_REST_TOKEN).
+// Senha do painel: já vem definida aqui (SENHA_PADRAO). Para trocar sem mexer no código, crie a variável ADMIN_PASSWORD na Vercel.
+// Banco: variáveis (KV_REST_API_URL e KV_REST_API_TOKEN) ou (UPSTASH_REDIS_REST_URL e UPSTASH_REDIS_REST_TOKEN).
 const crypto = require("crypto");
 
 const URL_DB = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN_DB = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const SENHA = process.env.ADMIN_PASSWORD || "milenaadmin";
 const CHAVE = "links_data";
 const TEMAS = ["roxo", "verde", "dourado", "rosa", "azul", "laranja"];
 
@@ -57,13 +59,12 @@ const db = (cmd) =>
 
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
-  const configurado = Boolean(URL_DB && TOKEN_DB && process.env.ADMIN_PASSWORD);
+  const configurado = Boolean(URL_DB && TOKEN_DB);
 
   if (req.method === "GET") {
     const ehAdmin = req.headers["x-admin-password"];
     if (ehAdmin !== undefined) {
-      if (!process.env.ADMIN_PASSWORD) return res.status(503).json({ erro: "Senha do painel não configurada" });
-      if (!igual(ehAdmin, process.env.ADMIN_PASSWORD)) return res.status(401).json({ erro: "Senha incorreta" });
+      if (!igual(ehAdmin, SENHA)) return res.status(401).json({ erro: "Senha incorreta" });
     }
     if (!URL_DB || !TOKEN_DB) return res.status(200).json({ data: null, configurado });
     try {
@@ -76,7 +77,7 @@ module.exports = async (req, res) => {
 
   if (req.method === "POST") {
     if (!configurado) return res.status(503).json({ erro: "Painel ainda não configurado na Vercel" });
-    if (!igual(req.headers["x-admin-password"] || "", process.env.ADMIN_PASSWORD))
+    if (!igual(req.headers["x-admin-password"] || "", SENHA))
       return res.status(401).json({ erro: "Senha incorreta" });
     try {
       const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
