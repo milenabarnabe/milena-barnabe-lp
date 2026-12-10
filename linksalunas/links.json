@@ -1,0 +1,55 @@
+{
+  "perfil": {
+    "nome": "Nome da Professora",
+    "subtitulo": "criadora do curso e mentora",
+    "frase": "Tudo o que você precisa está aqui",
+    "foto": ""
+  },
+  "itens": [
+    { "id": "s1", "tipo": "secao", "titulo": "Meu curso", "ativo": true },
+    {
+      "id": "l1",
+      "tipo": "link",
+      "titulo": "Área de membros",
+      "descricao": "Já é aluna? Entre na sua área de membros.",
+      "botao": "Entrar",
+      "url": "https://exemplo.com/area-de-membros",
+      "tema": "roxo",
+      "icone": "check",
+      "ativo": true
+    },
+    {
+      "id": "l2",
+      "tipo": "link",
+      "titulo": "Grupo da turma",
+      "descricao": "WhatsApp · avisos, dúvidas e novidades.",
+      "botao": "Entrar no grupo",
+      "url": "https://chat.whatsapp.com/exemplo",
+      "tema": "verde",
+      "icone": "chat",
+      "ativo": true
+    },
+    {
+      "id": "l3",
+      "tipo": "link",
+      "titulo": "Materiais de apoio",
+      "descricao": "Apostilas, planilhas e arquivos das aulas.",
+      "botao": "Baixar materiais",
+      "url": "https://exemplo.com/materiais",
+      "tema": "dourado",
+      "icone": "doc",
+      "ativo": true
+    },
+    {
+      "id": "l4",
+      "tipo": "link",
+      "titulo": "Encontro ao vivo",
+      "descricao": "Link da próxima aula ao vivo.",
+      "botao": "Acessar",
+      "url": "https://exemplo.com/ao-vivo",
+      "tema": "rosa",
+      "icone": "play",
+      "ativo": true
+    }
+  ]
+}

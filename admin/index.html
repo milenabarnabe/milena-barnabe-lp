@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Painel de links</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..400&display=swap"
+    />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/glass.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <section id="entrada" class="entrada">
+      <form id="form-login" class="caixa">
+        <h1>Painel de links</h1>
+        <p>Digite a senha para editar os links da página.</p>
+        <input id="senha" type="password" placeholder="Senha" autocomplete="current-password" required />
+        <button class="primario" type="submit">Entrar</button>
+        <p id="erro-login" class="erro" role="alert"></p>
+      </form>
+    </section>
+
+    <div id="painel" hidden>
+      <header class="barra">
+        <strong>Painel de links</strong>
+        <a href="/linksalunas/" target="_blank" rel="noopener">Ver página ↗</a>
+      </header>
+
+      <main class="conteudo">
+        <p id="aviso" class="aviso" hidden></p>
+
+        <details class="bloco" open>
+          <summary>Topo da página</summary>
+          <div class="campos" id="campos-perfil"></div>
+        </details>
+
+        <h2>Links e títulos</h2>
+        <div id="itens"></div>
+
+        <div class="adicionar">
+          <button type="button" class="primario" id="add-link">+ Novo link</button>
+          <button type="button" id="add-secao">+ Título de seção</button>
+        </div>
+
+        <p class="ajuda">
+          Dica: use <b>↑ ↓</b> para mudar a ordem e o botão <b>Esconder</b> para tirar um link da página sem apagar.
+        </p>
+        <button type="button" class="link-baixar" id="baixar">Baixar cópia (links.json)</button>
+      </main>
+
+      <footer class="salvar">
+        <span id="status"></span>
+        <button type="button" class="primario" id="salvar">Salvar alterações</button>
+      </footer>
+    </div>
+
+    <script src="/linksalunas/js/lib.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>
